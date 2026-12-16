@@ -1,43 +1,26 @@
 # Password Generator
 
-A simple Python command-line tool that generates random passwords using letters, digits, and symbols.
+A Python command-line utility that generates a password using Python's `secrets` module, asks for a length and character set, and records the result alongside a website label in a local SQLite database.
 
-## How It Works
-
-The script builds a pool of possible characters by combining:
-- All English letters (uppercase + lowercase) — `string.ascii_letters`
-- All digits — `string.digits`
-- All punctuation symbols — `string.punctuation`
-
-It then uses Python's built-in `random` module (`random.choices()`) to randomly pick characters from that pool and joins them into a password.
-
-## Tech Used
+## Requirements
 
 - Python 3
-- Built-in `random` module
-- Built-in `string` module
+- No third-party packages; the program uses Python's standard library
 
-## Usage
+## Run
+
+From the repository root:
 
 ```bash
 python main.py
 ```
 
-This currently generates a random password made of a mix of letters, digits, and symbols.
+Choose a password length of at least six characters and select which character groups to include. The generated password is printed and saved in `passwords.db` in the current working directory.
 
-## Example Output
+## Security and privacy
 
-```
-z9tD!=Rj4T
-```
+The use of `secrets` provides cryptographically secure random choices, but passwords are stored as plaintext in the local SQLite database. This project does not encrypt the database or provide secure password-vault features. Use it only with disposable test data; do not store real account credentials. Protect or remove `passwords.db` after experimenting, and do not commit it.
 
-## Future Improvements
+## Learning goals
 
-- [ ] Let the user choose the password length
-- [ ] Let the user choose which character types to include (letters only, digits only, etc.)
-- [ ] Add password strength/entropy feedback
-- [ ] Switch to the `secrets` module for cryptographically secure randomness
-
-## Author
-
-Built as part of learning Python and exploring the `random` module.
+This project demonstrates secure random generation, command-line input, SQLite persistence, and parameterized database queries.
